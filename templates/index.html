@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayWise · Hotel Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>staywise<small>ANALYTICS STUDIO</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+    <a class="nav-item" href="#insights"><span>◫</span> Reports & insights</a>
+    <div class="side-label filter-heading">DATA CONTROLS <span class="live-dot"></span></div>
+    <div id="filters" class="filters">
+      <label class="field-label" for="search">Search records</label>
+      <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search any field…"></div>
+      <div id="category-filters"></div>
+      <div id="date-filter"></div>
+      <div id="range-filter"></div>
+      <div id="multi-filter"></div>
+    </div>
+    <button class="reset-btn" id="reset">↺ <span>Reset all filters</span></button>
+    <div class="sidebar-foot"><span class="avatar">SW</span><span>Hotel performance<small>Portugal · Dataset workspace</small></span><span class="more">···</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+      <div class="top-actions"><span class="status-pill"><i></i> DATA CONNECTED</span><span class="top-date" id="today"></span><span class="profile">H</span></div>
+    </header>
+    <section class="page">
+      <div class="page-heading">
+        <div><div class="eyebrow">PERFORMANCE OVERVIEW <span class="eyebrow-line"></span></div>
+          <h1>Hotel booking insights</h1>
+          <p>Explore booking patterns, revenue signals and cancellation behaviour across your properties.</p></div>
+        <button class="export-btn" id="refresh">↻ <span>Refresh data</span></button>
+      </div>
+      <div class="notice hidden" id="notice"></div>
+      <div class="section-head"><div><h2>At a glance</h2><p>Key metrics based on your current selection</p></div><span class="updated" id="result-count">Preparing dashboard…</span></div>
+      <section class="kpi-grid" id="kpis"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
+      <div class="section-head chart-section-head" id="insights"><div><h2>Explore your data</h2><p>Choose a chart and adjust its dimensions to uncover patterns.</p></div><span class="chart-count">10 VISUALIZATIONS</span></div>
+      <section class="chart-grid" id="charts"></section>
+      <footer>STAYWISE ANALYTICS <span>·</span> Built for clear, confident decisions</footer>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body></html>
